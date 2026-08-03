@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Chronello — AI Time Tracking for Windows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg-base: #fdf8f3;
+    --text: #1d0a26;
+    --text-soft: rgba(29, 10, 38, 0.85);
+    --text-mute: rgba(29, 10, 38, 0.75);
+    --text-dim: rgba(29, 10, 38, 0.60);
+    --glass-bg: rgba(255, 255, 255, 0.50);
+    --glass-bg-strong: rgba(255, 255, 255, 0.68);
+    --glass-border: rgba(29, 10, 38, 0.10);
+    --glass-edge: rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 20px 50px -14px rgba(120, 30, 80, 0.18), 0 2px 6px rgba(120, 30, 80, 0.08);
+    --neu-surface: rgba(255, 242, 232, 0.90);
+    --neu-light: rgba(255, 255, 255, 0.95);
+    --neu-dark: rgba(180, 90, 120, 0.18);
+    --neu-shadow: -5px -5px 12px var(--neu-light), 5px 5px 14px var(--neu-dark), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --accent: #d94f7c;
+    --accent-2: #ff8a3d;
+    --accent-ink: #fff5ec;
+    --score-ex: #059669;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-display: "Instrument Serif", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { background: var(--bg-base); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; margin: 0; padding: 0; }
+  body { position: relative; overflow-x: hidden; }
+  body::before, body::after { content: ""; position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+  body::before { width: 600px; height: 600px; background: radial-gradient(circle, rgba(217, 79, 124, 0.18), transparent 70%); top: -200px; right: -150px; }
+  body::after { width: 700px; height: 700px; background: radial-gradient(circle, rgba(255, 138, 61, 0.16), transparent 70%); bottom: -300px; left: -200px; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 99px; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  .wrap { position: relative; z-index: 10; max-width: 1080px; margin: 0 auto; padding: 20px 24px 80px; }
+  .glass { background: var(--glass-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); border-radius: 24px; box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge); }
+  .glass-strong { background: var(--glass-bg-strong); backdrop-filter: blur(36px) saturate(190%); -webkit-backdrop-filter: blur(36px) saturate(190%); border: 1px solid var(--glass-border); border-radius: 28px; box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge); }
+  .neu { background: var(--neu-surface); border-radius: 18px; box-shadow: var(--neu-shadow); border: 1px solid var(--glass-border); }
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+  .text-soft { color: var(--text-soft); }
+  .text-mute { color: var(--text-mute); }
+  .text-dim { color: var(--text-dim); }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); }
+
+  .btn-primary { padding: 13px 22px; border-radius: 99px; font-weight: 600; font-size: 15px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); box-shadow: 0 6px 14px -8px rgba(120,30,80,.45), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(0,0,0,.08); display: inline-flex; align-items: center; gap: 9px; transition: .16s; border: none; cursor: pointer; }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
+  .btn-ghost { padding: 13px 22px; border-radius: 99px; font-weight: 500; font-size: 15px; background: var(--neu-surface); color: var(--text); box-shadow: var(--neu-shadow); border: 1px solid var(--glass-border); display: inline-flex; align-items: center; gap: 9px; transition: .16s; cursor: pointer; }
+  .btn-ghost:hover { transform: translateY(-1px); background: var(--glass-bg-strong); }
+  .chip { padding: 8px 18px; border-radius: 99px; font-size: 13px; font-weight: 500; font-family: var(--font-mono); background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-soft); cursor: pointer; transition: .16s; }
+  .chip.on { background: color-mix(in srgb, var(--accent) 14%, var(--neu-surface)); color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 5px 14px -4px color-mix(in srgb, var(--accent) 30%, transparent); border-color: transparent; font-weight: 700; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fadeUp .6s cubic-bezier(.16,1,.3,1) both; }
+
+  /* Topbar */
+  .topbar { position: sticky; top: 14px; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 10px 16px; margin-bottom: 32px; }
+  .topbar nav { display: flex; gap: 4px; flex: 1; justify-content: center; }
+  .topbar nav a { padding: 9px 14px; border-radius: 99px; font-size: 14px; font-weight: 500; color: var(--text-soft); transition: .16s; }
+  .topbar nav a:hover { color: var(--text); }
+  .brand-link { display: flex; align-items: center; gap: 10px; padding: 4px 6px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.4); color: var(--accent-ink); }
+  .brand-name { font-family: var(--font-display); font-size: 22px; letter-spacing: -0.01em; }
+
+  /* Hero */
+  .hero { padding: 60px 0 32px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(48px, 7vw, 88px); line-height: 1.02; letter-spacing: -.02em; margin: 18px 0 0; }
+  .hero h1 em { color: var(--text-mute); font-style: italic; }
+  .hero p.lede { margin-top: 22px; font-size: 17px; line-height: 1.6; max-width: 52ch; color: var(--text-soft); }
+  .hero .cta-row { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+  .hero .offline { margin-top: 28px; font-size: 13px; max-width: 44ch; color: var(--text-mute); }
+
+  .hero-mock { padding: 28px; position: relative; }
+  .hero-mock .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .ring-wrap { display: grid; place-items: center; padding: 8px 0 18px; }
+  .ring { position: relative; width: 230px; height: 230px; }
+  .ring svg { transform: rotate(-90deg); filter: drop-shadow(0 8px 20px rgba(217,79,124,.22)); }
+  .ring .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .pill { padding: 8px 14px; border-radius: 99px; background: color-mix(in srgb, var(--score-ex) 10%, transparent); border: 1px solid color-mix(in srgb, var(--score-ex) 25%, transparent); width: fit-content; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .pill .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--score-ex); }
+  .pill .label { font-family: var(--font-mono); font-size: 11px; color: var(--score-ex); letter-spacing: .05em; }
+  .hero-mock .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 14px; border-top: 1px solid var(--glass-border); }
+  .hero-mock .stats3 .v { font-family: var(--font-display); font-size: 22px; line-height: 1; }
+  .hero-mock .stats3 .k { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin-top: 4px; }
+
+  /* Section headers */
+  section { padding: 100px 0 40px; }
+  .sec-head { max-width: 720px; margin-bottom: 40px; }
+  .sec-head h2 { font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); letter-spacing: -.02em; margin: 14px 0 0; line-height: 1.05; }
+  .sec-head p { margin-top: 18px; font-size: 16px; line-height: 1.6; max-width: 58ch; color: var(--text-soft); }
+
+  /* Features */
+  .feature-hero { padding: 36px; margin-bottom: 16px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .feature-hero h3 { font-family: var(--font-display); font-size: 32px; letter-spacing: -.01em; margin: 10px 0 0; }
+  .feature-hero p { margin-top: 14px; font-size: 15px; line-height: 1.65; max-width: 52ch; color: var(--text-soft); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .fc { padding: 28px; }
+  .fc h3 { font-family: var(--font-display); font-size: 26px; letter-spacing: -.01em; margin: 10px 0 0; }
+  .fc p { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+  .feature-wide { padding: 32px; margin-bottom: 32px; }
+  .feature-wide h3 { font-family: var(--font-display); font-size: 28px; letter-spacing: -.01em; margin: 10px 0 0; }
+  .feature-wide p { margin-top: 12px; font-size: 15px; line-height: 1.6; max-width: 62ch; color: var(--text-soft); }
+  .text-row { border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); padding: 32px 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .text-row h3 { font-family: var(--font-display); font-size: 22px; letter-spacing: -.01em; margin: 8px 0 0; }
+  .text-row p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+  .accent-eyebrow { color: var(--accent) !important; }
+
+  .score-mock { padding: 24px; text-align: center; }
+  .score-mock .big { font-family: var(--font-display); font-size: 96px; line-height: 1; letter-spacing: -.03em; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-top: 8px; }
+  .score-mock .meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); margin-top: 8px; }
+  .score-mock .split { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--glass-border); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+  .score-mock .split .k { font-family: var(--font-mono); font-size: 9px; color: var(--text-dim); letter-spacing: .14em; text-transform: uppercase; }
+  .score-mock .split .v { font-family: var(--font-mono); font-size: 13px; margin-top: 3px; }
+
+  /* Showcase */
+  .show-grid { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+  .dash { padding: 26px; }
+  .dash .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+  .dash h3 { font-family: var(--font-display); font-size: 26px; margin: 0; }
+  .dash .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .dash .stats3 .cell { padding: 14px; }
+  .dash .stats3 .cell .v { font-family: var(--font-display); font-size: 26px; margin-top: 4px; }
+  .dash .chart { padding: 16px; height: 138px; position: relative; overflow: hidden; }
+  .session-mock { padding: 26px; position: relative; box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge), inset 0 0 80px 10px rgba(217,79,124,.06); }
+  .session-mock .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .session-mock .time { font-family: var(--font-display); font-size: 88px; line-height: 1; letter-spacing: -.03em; margin-top: 6px; }
+  .session-mock .center-block { display: grid; place-items: center; padding: 22px 0 14px; }
+  .session-mock .actions { display: flex; justify-content: center; gap: 10px; }
+
+  /* Footer */
+  .cta-card { padding: 56px 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+  .cta-card h2 { font-family: var(--font-display); font-size: clamp(32px, 4vw, 52px); letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+  footer.foot { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer.foot .links { display: flex; gap: 20px; font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); }
+  footer.foot .made { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+
+  /* Beta signup */
+  .beta-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: start; }
+  .beta-note { font-size: 15px; line-height: 1.65; color: var(--text-soft); margin: 18px 0 0; }
+  .beta-list { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .beta-list li { display: flex; gap: 12px; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+  .beta-list li span.n { font-family: var(--font-mono); font-size: 11px; color: var(--accent); padding-top: 2px; }
+  .win-badge { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 99px; background: var(--glass-bg); border: 1px solid var(--glass-border); font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--text-mute); }
+  .signup-card { padding: 32px; }
+  
+  /* Tabs */
+  .tab-header { display: flex; background: rgba(29, 10, 38, 0.05); padding: 4px; border-radius: 14px; margin-bottom: 24px; border: 1px solid var(--glass-border); }
+  .tab-btn { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600; font-family: var(--font-sans); color: var(--text-mute); text-align: center; transition: .16s; cursor: pointer; }
+  .tab-btn.active { background: #ffffff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 7px; }
+  .field input { width: 100%; padding: 13px 15px; border-radius: 13px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.72); color: var(--text); font-size: 15px; font-family: var(--font-sans); transition: border-color .16s, box-shadow .16s; }
+  .field input::placeholder { color: var(--text-dim); }
+  .field input:focus { outline: none; border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .field.invalid input { border-color: #c0392b; }
+  .field .err { display: none; font-size: 12px; color: #c0392b; margin-top: 6px; }
+  .field.invalid .err { display: block; }
+  .field .hint { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #global-error { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; background: rgba(192,57,43,.08); border: 1px solid rgba(192,57,43,.22); color: #9c2f22; }
+  #global-error.on { display: block; }
+  .btn-primary[disabled] { opacity: .75; cursor: progress; transform: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 1s linear infinite; }
+  
+  .success-state { display: none; text-align: center; padding: 12px 4px 6px; }
+  .success-state.on { display: block; animation: fadeUp .45s cubic-bezier(.16,1,.3,1) both; }
+  .success-mark { width: 52px; height: 52px; border-radius: 99px; display: grid; place-items: center; margin: 0 auto 18px; background: color-mix(in srgb, var(--score-ex) 12%, transparent); color: var(--score-ex); border: 1px solid color-mix(in srgb, var(--score-ex) 28%, transparent); }
+  .success-state h3 { font-family: var(--font-display); font-size: 30px; margin: 0 0 10px; letter-spacing: -.01em; }
+  .success-state p { font-size: 14px; line-height: 1.6; color: var(--text-soft); margin: 0 auto; max-width: 40ch; }
+  .success-state .next { margin-top: 22px; text-align: left; }
+
+  /* Beta Status Display Card */
+  .beta-status-box { margin-top: 20px; padding: 18px; border-radius: 16px; background: rgba(255,255,255,0.7); border: 1px solid var(--glass-border); text-align: center; }
+  .beta-days-big { font-family: var(--font-display); font-size: 48px; color: var(--accent); line-height: 1; margin: 8px 0; }
+
+  @media (max-width: 880px) {
+    .hero-grid, .feature-hero, .row-2, .text-row, .show-grid, .cta-card, .beta-grid, .name-row { grid-template-columns: 1fr; }
+    .topbar nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar glass">
+    <a href="/" class="brand-link">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">Chronello</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#showcase">Showcase</a>
+      <a href="#beta">Beta</a>
+    </nav>
+    <a href="#beta" class="btn-primary cta-signup-trigger" style="padding:10px 18px;font-size:14px;">Join the beta</a>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero fade-up">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Focus tracker · runs on your machine</span>
+          <h1>A focus timer that<br><em>scores how focused</em><br>you actually were.</h1>
+          <p class="lede">Pick a length, pick your breaks, start working. Chronello watches which window has focus, decides on-task vs off-task in real time, and gives you a productivity score at the end. The AI that does the scoring runs on your own computer, so nothing about your work leaves the machine.</p>
+          <div class="cta-row">
+            <a href="#beta" class="btn-primary cta-signup-trigger">Join the Windows beta</a>
+            <a href="#showcase" class="btn-ghost">See what it looks like</a>
+          </div>
+          <p class="offline">Sessions, breaks, history, and scoring all keep working when you're offline.</p>
+        </div>
+        <div class="hero-mock glass-strong">
+          <div class="head">
+            <span class="eyebrow">Active session · 02</span>
+            <span class="font-mono text-mute" style="font-size:11px;">writing</span>
+          </div>
+          <div class="ring-wrap">
+            <div class="ring">
+              <svg viewBox="0 0 100 100" width="230" height="230">
+                <circle cx="50" cy="50" r="44" stroke="rgba(29,10,38,0.08)" stroke-width="5" fill="none"/>
+                <circle cx="50" cy="50" r="44" stroke="url(#g)" stroke-width="5" fill="none" stroke-dasharray="276" stroke-dashoffset="78" stroke-linecap="round"/>
+                <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d94f7c"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+              </svg>
+              <div class="center">
+                <div>
+                  <div class="font-mono" style="font-size:10px;letter-spacing:.14em;color:var(--text-dim);">TIME REMAINING</div>
+                  <div class="font-display" style="font-size:52px;line-height:1;letter-spacing:-.02em;margin-top:6px;">17:42</div>
+                  <div class="eyebrow" style="margin-top:8px;">of 35:00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pill"><span class="dot"></span><span class="label">On task</span></div>
+          <div class="stats3">
+            <div style="text-align:center;"><div class="v" style="color:var(--score-ex);">12:04</div><div class="k">Streak</div></div>
+            <div style="text-align:center;"><div class="v" style="color:var(--text-mute);">2</div><div class="k">Distractions</div></div>
+            <div style="text-align:center;"><div class="v" style="color:var(--text-mute);">48s</div><div class="k">Off-task</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="sec-head">
+        <span class="eyebrow">What it does</span>
+        <h2>A focus timer with a brain.</h2>
+        <p>A regular timer counts down. Chronello also watches which window you're in, decides whether that counts as work, logs every distraction, and gives the session a score when it ends.</p>
+      </div>
+
+      <div class="glass feature-hero">
+        <div>
+          <div class="eyebrow accent-eyebrow">01 · On-device AI scoring</div>
+          <h3>The AI runs on your computer, not ours.</h3>
+          <p>Chronello classifies each window you visit as on-task or off-task for whatever you said you were working on, then gives the session a score out of 100. The model lives on your machine. Your window titles, app names, and notes never get sent anywhere.</p>
+        </div>
+        <div class="neu score-mock">
+          <div class="font-mono" style="font-size:10px;letter-spacing:.14em;color:var(--text-dim);text-transform:uppercase;">Session score</div>
+          <div class="big">91</div>
+          <div class="meta">35 min · 2 distractions · 48s off-task</div>
+          <div class="split">
+            <div><div class="k">On-task</div><div class="v" style="color:var(--score-ex);">34:12</div></div>
+            <div><div class="k">Best streak</div><div class="v">21:08</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="glass fc">
+          <div class="eyebrow accent-eyebrow">02</div>
+          <h3>Live on-task indicator while you work.</h3>
+          <p>A green dot when you're in the right window, yellow when you drift, red when you're elsewhere. The counter for your current focus streak ticks up beside it.</p>
+        </div>
+        <div class="glass fc">
+          <div class="eyebrow accent-eyebrow">03</div>
+          <h3>Pick the length and the breaks you want.</h3>
+          <p>Set a duration in minutes, then schedule a fixed number of breaks at set lengths, or leave the session open-ended and call breaks yourself.</p>
+        </div>
+      </div>
+
+      <div class="glass feature-wide">
+        <div class="eyebrow accent-eyebrow">04 · Session summary</div>
+        <h3>A score, a focus-over-time graph, and a place to write down what worked.</h3>
+        <p>When the timer stops you get the score, a graph of focus across the session, any milestones you hit, and two fields: a name for the session and a notes box. Save it or discard it.</p>
+      </div>
+
+      <div class="text-row">
+        <div>
+          <div class="eyebrow" style="color:var(--text-mute);">05 · Insights and history</div>
+          <h3>Every session you've ever run, searchable.</h3>
+          <p>Filter by today, week, or month. Search by name. Open any session to see its full breakdown again.</p>
+        </div>
+        <div>
+          <div class="eyebrow" style="color:var(--text-mute);">06 · Milestones and streaks</div>
+          <h3>Records that keep themselves.</h3>
+          <p>Longest session, highest score, best day, current streak — tracked automatically and shown in the records tab. No setup.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section id="showcase">
+      <div class="sec-head">
+        <span class="eyebrow">A look around</span>
+        <h2>The dashboard, and the session screen.</h2>
+        <p>The dashboard is what you open in the morning: totals, average score, hours, and a trend chart. The session screen is everything else.</p>
+      </div>
+      <div class="show-grid">
+        <div class="glass-strong dash">
+          <div class="head">
+            <h3>Good evening</h3>
+            <span class="eyebrow">Dashboard</span>
+          </div>
+          <div class="stats3">
+            <div class="neu cell"><div class="eyebrow" style="font-size:10px;">Sessions</div><div class="v">127</div></div>
+            <div class="neu cell"><div class="eyebrow" style="font-size:10px;">Avg score</div><div class="v">84%</div></div>
+            <div class="neu cell"><div class="eyebrow" style="font-size:10px;">Hours</div><div class="v">94h</div></div>
+          </div>
+          <div class="neu chart">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div class="eyebrow" style="font-size:10px;">Last 7 days</div>
+              <div style="display:flex;gap:4px;">
+                <span class="font-mono" style="font-size:10px;color:var(--accent);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 12%, transparent);">Week</span>
+                <span class="font-mono" style="font-size:10px;color:var(--text-dim);padding:2px 8px;">Month</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 200 80" width="100%" height="90" preserveAspectRatio="none">
+              <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d94f7c" stop-opacity="0.4"/><stop offset="1" stop-color="#d94f7c" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,60 L30,45 L60,52 L90,30 L120,36 L150,20 L180,26 L200,12 L200,80 L0,80 Z" fill="url(#ga)"/>
+              <path d="M0,60 L30,45 L60,52 L90,30 L120,36 L150,20 L180,26 L200,12" stroke="#ff8a3d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="glass-strong session-mock">
+          <div class="head">
+            <span class="eyebrow">Session · 03</span>
+            <span class="font-mono text-mute" style="font-size:11px;">WRITING</span>
+          </div>
+          <div class="center-block">
+            <div class="font-mono" style="font-size:10px;letter-spacing:.14em;color:var(--text-dim);">TIME REMAINING</div>
+            <div class="time">24:08</div>
+            <div class="eyebrow" style="margin-top:12px;">break in 24 min</div>
+          </div>
+          <div class="pill"><span class="dot"></span><span class="label">On task · 8:42 streak</span></div>
+          <div class="actions">
+            <button class="btn-ghost" style="padding:10px 18px;font-size:13px;">Take a break</button>
+            <button class="btn-primary" style="padding:10px 22px;font-size:13px;">End session</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BETA SIGNUP -->
+    <section id="beta">
+      <div class="sec-head">
+        <span class="eyebrow">Beta access</span>
+        <h2>Make an account, get 30 days of the full app.</h2>
+        <p>The beta runs on Windows 10 and 11 only. Your account is the same one you sign in with inside Chronello, so your sessions and records are there the moment you open it.</p>
+      </div>
+
+      <div class="beta-grid">
+        <div>
+          <div class="win-badge">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 5.5l7.5-1v7H3v-6zM11.5 4.3L21 3v8.5h-9.5v-7.2zM3 12.5h7.5v7L3 18.5v-6zM11.5 12.5H21V21l-9.5-1.3v-7.2z"/></svg>
+            Windows 10 / 11
+          </div>
+          <p class="beta-note">Sign up, or sign in to check your active trial status. There's nothing to configure: you log in with the same email and password inside the desktop app.</p>
+          <ul class="beta-list">
+            <li><span class="n">01</span><span>30 days of everything: unlimited sessions, scoring, insights, milestones.</span></li>
+            <li><span class="n">02</span><span>The AI that decides on-task vs off-task still runs on your machine.</span></li>
+            <li><span class="n">03</span><span>Tell us what breaks. Beta testers keep a discounted price when it ships.</span></li>
+          </ul>
+        </div>
+
+        <div class="glass-strong signup-card">
+          <!-- TABS -->
+          <div class="tab-header" id="auth-tabs">
+            <button type="button" class="tab-btn active" id="tab-signup-btn">Create Account</button>
+            <button type="button" class="tab-btn" id="tab-signin-btn">Sign In & Check Status</button>
+          </div>
+
+          <!-- SIGNUP FORM (Shown first by default) -->
+          <form id="form-signup" novalidate>
+            <div class="name-row">
+              <div class="field" data-field="firstName">
+                <label for="firstName">First name</label>
+                <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Ada" />
+                <div class="err"></div>
+              </div>
+              <div class="field" data-field="lastName">
+                <label for="lastName">Last name</label>
+                <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Lovelace" />
+                <div class="err"></div>
+              </div>
+            </div>
+            <div class="field" data-field="email">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@work.com" />
+              <div class="err"></div>
+            </div>
+            <div class="field" data-field="password">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+              <div class="err"></div>
+            </div>
+            <div class="field" data-field="confirmPassword">
+              <label for="confirmPassword">Confirm Password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-type your password" />
+              <div class="err"></div>
+            </div>
+            <button type="submit" id="btn-submit-signup" class="btn-primary" style="width:100%;justify-content:center;padding:15px 22px;margin-top:8px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+              Get 30 days free access
+            </button>
+            <div id="signup-global-error" class="global-error"></div>
+            <p class="text-dim font-mono" style="font-size:11px;text-align:center;margin-top:14px;">no card, no charge when the beta ends</p>
+          </form>
+
+          <!-- SIGNIN FORM -->
+          <form id="form-signin" style="display:none;" novalidate>
+            <div class="field" data-field="signinEmail">
+              <label for="signinEmail">Email</label>
+              <input id="signinEmail" name="signinEmail" type="email" autocomplete="email" placeholder="you@work.com" />
+              <div class="err"></div>
+            </div>
+            <div class="field" data-field="signinPassword">
+              <label for="signinPassword">Password</label>
+              <input id="signinPassword" name="signinPassword" type="password" autocomplete="current-password" placeholder="Your account password" />
+              <div class="err"></div>
+            </div>
+            <button type="submit" id="btn-submit-signin" class="btn-primary" style="width:100%;justify-content:center;padding:15px 22px;margin-top:8px;">
+              Sign In & Check Beta Access
+            </button>
+            <div id="signin-global-error" class="global-error"></div>
+          </form>
+
+          <!-- SUCCESS / BETA STATUS STATE WITH DOWNLOAD BUTTON -->
+          <div class="success-state" id="success-state">
+            <div class="success-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="22" height="22"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 id="status-heading">You're in.</h3>
+            <p>Signed in as <strong id="success-email"></strong></p>
+
+            <div class="beta-status-box">
+              <span class="eyebrow">Active License Remaining</span>
+              <div class="beta-days-big" id="status-days-left">30 Days</div>
+              <span class="font-mono text-dim" style="font-size:12px;" id="status-expiry-date">Expires in 30 days</span>
+            </div>
+
+            <!-- DIRECT DOWNLOAD LINK FOR WINDOWS -->
+            <a id="download-exe-btn" 
+               href="https://github.com/chronello-app/chronello-beta/releases/download/release/Chronello-Setup-1.0.0.exe" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="btn-primary" 
+               style="width:100%;justify-content:center;padding:16px 22px;margin-top:20px;font-size:15px;text-decoration:none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download Chronello for Windows
+            </a>
+
+            <ul class="beta-list next">
+              <li><span class="n">01</span><span>Run <code>Chronello-Setup-1.0.0.exe</code> to install the desktop app.</span></li>
+              <li><span class="n">02</span><span>Sign in with this email and password inside the app.</span></li>
+              <li><span class="n">03</span><span>Start a session. The first score takes about a minute of work.</span></li>
+            </ul>
+
+            <button type="button" id="btn-signout" class="btn-ghost" style="width:100%;justify-content:center;margin-top:20px;font-size:13px;padding:10px;">
+              Sign out / Change account
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <section style="padding:80px 0 40px;">
+      <div class="glass-strong cta-card">
+        <h2>Start a session, get a score, see where the time went.</h2>
+        <div>
+          <a href="#beta" class="btn-primary cta-signup-trigger" style="padding:16px 28px;font-size:15px;">Get 30 days free</a>
+          <p class="text-mute" style="font-size:13px;line-height:1.5;margin-top:14px;">Runs on your computer. The AI scoring stays there too.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <a href="/" class="brand-link">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name">Chronello</span>
+      </a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#beta">Beta</a>
+        <a href="#">Privacy</a>
+        <a id="footer-changelog-link" href="#">Changelog</a>
+      </div>
+      <div class="made">Chronello · 2026</div>
+    </footer>
+  </main>
+</div>
+
+<!-- FIREBASE SDK & AUTH SCRIPT -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { 
+    getAuth, 
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged,
+    signInWithCustomToken
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { 
+    getFirestore, 
+    doc, 
+    setDoc,
+    getDoc 
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  // Embedded Firebase configuration for chronello-8d10a
+  const firebaseConfig = typeof __firebase_config !== 'undefined'
+    ? JSON.parse(__firebase_config)
+    : {
+        apiKey: "AIzaSyCMjlh1C1OisPwcBVNmsh7bGuRhh9SIOCs",
+        authDomain: "chronello-8d10a.firebaseapp.com",
+        projectId: "chronello-8d10a",
+        storageBucket: "chronello-8d10a.firebasestorage.app",
+        messagingSenderId: "324526092685",
+        appId: "1:324526092685:web:9309296f1fbdbf37b88dc4"
+      };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+  if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+    signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
+  }
+
+  // UI Elements
+  const tabSignupBtn = document.getElementById('tab-signup-btn');
+  const tabSigninBtn = document.getElementById('tab-signin-btn');
+  const formSignup = document.getElementById('form-signup');
+  const formSignin = document.getElementById('form-signin');
+  const successState = document.getElementById('success-state');
+  const authTabs = document.getElementById('auth-tabs');
+  const btnSignout = document.getElementById('btn-signout');
+  const footerChangelogLink = document.getElementById('footer-changelog-link');
+
+  // Tab Switcher
+  function setTab(mode) {
+    clearErrors();
+    if (mode === 'signup') {
+      tabSignupBtn.classList.add('active');
+      tabSigninBtn.classList.remove('active');
+      formSignup.style.display = 'block';
+      formSignin.style.display = 'none';
+    } else {
+      tabSigninBtn.classList.add('active');
+      tabSignupBtn.classList.remove('active');
+      formSignin.style.display = 'block';
+      formSignup.style.display = 'none';
+    }
+  }
+
+  // Ensure website starts immediately initialized on the Create Account tab
+  setTab('signup');
+
+  // Attach tab switch event listeners
+  tabSignupBtn.addEventListener('click', () => setTab('signup'));
+  tabSigninBtn.addEventListener('click', () => setTab('signin'));
+
+  // Ensure all CTA signup buttons across page trigger Create Account tab
+  document.querySelectorAll('.cta-signup-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!auth.currentUser || auth.currentUser.isAnonymous) {
+        setTab('signup');
+      }
+    });
+  });
+
+  function clearErrors() {
+    document.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
+    ['signup-global-error', 'signin-global-error'].forEach(id => {
+      const gErr = document.getElementById(id);
+      if (gErr) {
+        gErr.textContent = '';
+        gErr.classList.remove('on');
+      }
+    });
+  }
+
+  function fieldErr(fieldName, msg) {
+    const el = document.querySelector(`.field[data-field="${fieldName}"]`);
+    if (el) {
+      el.classList.add('invalid');
+      const errBox = el.querySelector('.err');
+      if (errBox) errBox.textContent = msg;
+    }
+  }
+
+  function globalErr(targetId, msg) {
+    const gErr = document.getElementById(targetId);
+    if (gErr) {
+      gErr.textContent = msg;
+      gErr.classList.add('on');
+    }
+  }
+
+  // Display Beta License Info & Toggle Footer Download Link
+  async function renderUserStatus(user) {
+    authTabs.style.display = 'none';
+    formSignup.style.display = 'none';
+    formSignin.style.display = 'none';
+    successState.classList.add('on');
+
+    // Replace Changelog link with direct Download link if logged in
+    if (footerChangelogLink) {
+      footerChangelogLink.textContent = 'Download';
+      footerChangelogLink.href = 'https://github.com/chronello-app/chronello-beta/releases/download/release/Chronello-Setup-1.0.0.exe';
+      footerChangelogLink.setAttribute('target', '_blank');
+      footerChangelogLink.setAttribute('rel', 'noopener noreferrer');
+    }
+
+    document.getElementById('success-email').textContent = user.email;
+
+    try {
+      const userDocRef = doc(db, "artifacts", appId, "users", user.uid, "account", "info");
+      const snap = await getDoc(userDocRef);
+
+      if (snap.exists()) {
+        const data = snap.data();
+        const expiresAt = data.expiresAt || (Date.now() + 30 * 24 * 60 * 60 * 1000);
+        const diffMs = expiresAt - Date.now();
+        const diffDays = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+
+        document.getElementById('status-heading').textContent = data.firstName ? `Welcome, ${data.firstName}!` : `Beta License Active`;
+        document.getElementById('status-days-left').textContent = `${diffDays} Day${diffDays === 1 ? '' : 's'}`;
+        
+        const expDate = new Date(expiresAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        document.getElementById('status-expiry-date').textContent = diffDays > 0 ? `Valid until ${expDate}` : `Beta access expired on ${expDate}`;
+      } else {
+        document.getElementById('status-days-left').textContent = '30 Days';
+        document.getElementById('status-expiry-date').textContent = 'Valid 30 days from registration';
+      }
+    } catch (e) {
+      console.error("Error loading account details:", e);
+      document.getElementById('status-days-left').textContent = 'Active';
+    }
+  }
+
+  // Reset Footer Link when Signed Out
+  function resetLoggedOutUI() {
+    authTabs.style.display = 'flex';
+    successState.classList.remove('on');
+    setTab('signup');
+
+    if (footerChangelogLink) {
+      footerChangelogLink.textContent = 'Changelog';
+      footerChangelogLink.href = '#';
+      footerChangelogLink.removeAttribute('target');
+      footerChangelogLink.removeAttribute('rel');
+    }
+  }
+
+  // Auth State Observer
+  onAuthStateChanged(auth, (user) => {
+    if (user && !user.isAnonymous) {
+      renderUserStatus(user);
+    } else {
+      resetLoggedOutUI();
+    }
+  });
+
+  // Sign Up Handler
+  formSignup.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    let hasError = false;
+
+    if (!firstName) { fieldErr('firstName', 'Please enter your first name.'); hasError = true; }
+    if (!lastName) { fieldErr('lastName', 'Please enter your last name.'); hasError = true; }
+    if (!email || !/\S+@\S+\.\S+/.test(email)) { fieldErr('email', 'Please enter a valid email address.'); hasError = true; }
+    if (!password || password.length < 8) { fieldErr('password', 'Password must be at least 8 characters.'); hasError = true; }
+    if (password !== confirmPassword) { fieldErr('confirmPassword', 'Passwords do not match.'); hasError = true; }
+
+    if (hasError) return;
+
+    const btn = document.getElementById('btn-submit-signup');
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2 a10 10 0 0 1 10 10" /></svg> Creating account...`;
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const uid = userCredential.user.uid;
+      const now = Date.now();
+      const expiresAt = now + (30 * 24 * 60 * 60 * 1000);
+
+      await setDoc(doc(db, "artifacts", appId, "users", uid, "account", "info"), {
+        plan: "beta",
+        expiresAt: expiresAt,
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        signupDate: now,
+        updatedAt: now
+      });
+
+      await setDoc(doc(db, "artifacts", appId, "public", "data", "waitlist", uid), {
+        uid: uid,
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        signupDate: now
+      });
+
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg> Get 30 days free access`;
+
+      if (err.code === 'auth/email-already-in-use') {
+        fieldErr('email', 'An account already exists with this email address.');
+      } else if (err.code === 'auth/invalid-email') {
+        fieldErr('email', 'Invalid email address format.');
+      } else if (err.code === 'auth/weak-password') {
+        fieldErr('password', 'Password is too weak. Please use at least 8 characters.');
+      } else {
+        globalErr('signup-global-error', err.message || 'Unable to register account. Please try again.');
+      }
+    }
+  });
+
+  // Sign In Handler
+  formSignin.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const email = document.getElementById('signinEmail').value.trim();
+    const password = document.getElementById('signinPassword').value;
+
+    let hasError = false;
+    if (!email) { fieldErr('signinEmail', 'Please enter your email.'); hasError = true; }
+    if (!password) { fieldErr('signinPassword', 'Please enter your password.'); hasError = true; }
+
+    if (hasError) return;
+
+    const btn = document.getElementById('btn-submit-signin');
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Sign In & Check Beta Access';
+      globalErr('signin-global-error', 'Invalid email or password combination.');
+    }
+  });
+
+  // Sign Out Handler
+  btnSignout.addEventListener('click', () => {
+    signOut(auth);
+  });
+</script>
+</body>
+</html>
