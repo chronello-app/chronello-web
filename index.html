@@ -206,6 +206,7 @@
       <a href="#features">Features</a>
       <a href="#showcase">Showcase</a>
       <a href="#beta">Beta</a>
+      <a href="/changelog">Changelog</a>
     </nav>
     <a href="#beta" class="btn-primary cta-signup-trigger" style="padding:10px 18px;font-size:14px;">Join the beta</a>
   </div>
@@ -515,7 +516,8 @@
         <a href="#features">Features</a>
         <a href="#beta">Beta</a>
         <a href="#">Privacy</a>
-        <a id="footer-changelog-link" href="#">Changelog</a>
+        <a id="footer-changelog-link" href="/changelog">Changelog</a>
+        <a id="footer-download-link" href="https://github.com/chronello-app/chronello-beta/releases/download/release/Chronello-Setup-1.0.0.exe" rel="noopener noreferrer" style="display:none">Download</a>
       </div>
       <div class="made">Chronello · 2026</div>
     </footer>
@@ -569,7 +571,6 @@
   const successState = document.getElementById('success-state');
   const authTabs = document.getElementById('auth-tabs');
   const btnSignout = document.getElementById('btn-signout');
-  const footerChangelogLink = document.getElementById('footer-changelog-link');
 
   // Tab Switcher
   function setTab(mode) {
@@ -638,13 +639,9 @@
     formSignin.style.display = 'none';
     successState.classList.add('on');
 
-    // Replace Changelog link with direct Download link if logged in
-    if (footerChangelogLink) {
-      footerChangelogLink.textContent = 'Download';
-      footerChangelogLink.href = 'https://github.com/chronello-app/chronello-beta/releases/download/release/Chronello-Setup-1.0.0.exe';
-      footerChangelogLink.setAttribute('target', '_blank');
-      footerChangelogLink.setAttribute('rel', 'noopener noreferrer');
-    }
+    // Show a direct Download link in the footer once signed in
+    const footerDownloadLink = document.getElementById('footer-download-link');
+    if (footerDownloadLink) footerDownloadLink.style.display = '';
 
     document.getElementById('success-email').textContent = user.email;
 
@@ -679,12 +676,8 @@
     successState.classList.remove('on');
     setTab('signup');
 
-    if (footerChangelogLink) {
-      footerChangelogLink.textContent = 'Changelog';
-      footerChangelogLink.href = '#';
-      footerChangelogLink.removeAttribute('target');
-      footerChangelogLink.removeAttribute('rel');
-    }
+    const footerDownloadLink = document.getElementById('footer-download-link');
+    if (footerDownloadLink) footerDownloadLink.style.display = 'none';
   }
 
   // Auth State Observer
