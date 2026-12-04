@@ -1,12 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Chronello — AI Time Tracking for Windows</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
   :root {
     --bg-base: #fdf8f3;
@@ -153,12 +144,6 @@
   .beta-list li span.n { font-family: var(--font-mono); font-size: 11px; color: var(--accent); padding-top: 2px; }
   .win-badge { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 99px; background: var(--glass-bg); border: 1px solid var(--glass-border); font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--text-mute); }
   .signup-card { padding: 32px; }
-  
-  /* Tabs */
-  .tab-header { display: flex; background: rgba(29, 10, 38, 0.05); padding: 4px; border-radius: 14px; margin-bottom: 24px; border: 1px solid var(--glass-border); }
-  .tab-btn { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600; font-family: var(--font-sans); color: var(--text-mute); text-align: center; transition: .16s; cursor: pointer; }
-  .tab-btn.active { background: #ffffff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-
   .field { margin-bottom: 16px; }
   .field label { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 7px; }
   .field input { width: 100%; padding: 13px 15px; border-radius: 13px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.72); color: var(--text); font-size: 15px; font-family: var(--font-sans); transition: border-color .16s, box-shadow .16s; }
@@ -174,7 +159,6 @@
   .btn-primary[disabled] { opacity: .75; cursor: progress; transform: none; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .spin { animation: spin 1s linear infinite; }
-  
   .success-state { display: none; text-align: center; padding: 12px 4px 6px; }
   .success-state.on { display: block; animation: fadeUp .45s cubic-bezier(.16,1,.3,1) both; }
   .success-mark { width: 52px; height: 52px; border-radius: 99px; display: grid; place-items: center; margin: 0 auto 18px; background: color-mix(in srgb, var(--score-ex) 12%, transparent); color: var(--score-ex); border: 1px solid color-mix(in srgb, var(--score-ex) 28%, transparent); }
@@ -182,17 +166,12 @@
   .success-state p { font-size: 14px; line-height: 1.6; color: var(--text-soft); margin: 0 auto; max-width: 40ch; }
   .success-state .next { margin-top: 22px; text-align: left; }
 
-  /* Beta Status Display Card */
-  .beta-status-box { margin-top: 20px; padding: 18px; border-radius: 16px; background: rgba(255,255,255,0.7); border: 1px solid var(--glass-border); text-align: center; }
-  .beta-days-big { font-family: var(--font-display); font-size: 48px; color: var(--accent); line-height: 1; margin: 8px 0; }
-
   @media (max-width: 880px) {
+
     .hero-grid, .feature-hero, .row-2, .text-row, .show-grid, .cta-card, .beta-grid, .name-row { grid-template-columns: 1fr; }
     .topbar nav { display: none; }
   }
 </style>
-</head>
-<body>
 
 <div class="wrap">
   <div class="topbar glass">
@@ -205,10 +184,8 @@
     <nav>
       <a href="#features">Features</a>
       <a href="#showcase">Showcase</a>
-      <a href="#beta">Beta</a>
-      <a href="/changelog">Changelog</a>
-    </nav>
-    <a href="#beta" class="btn-primary cta-signup-trigger" style="padding:10px 18px;font-size:14px;">Join the beta</a>
+      <a href="#download">Download</a></nav>
+    <a href="#download" class="btn-primary" style="padding:10px 18px;font-size:14px;">Download free</a>
   </div>
 
   <main>
@@ -218,9 +195,9 @@
         <div>
           <span class="eyebrow">Focus tracker · runs on your machine</span>
           <h1>A focus timer that<br><em>scores how focused</em><br>you actually were.</h1>
-          <p class="lede">Pick a length, pick your breaks, start working. Chronello watches which window has focus, decides on-task vs off-task in real time, and gives you a productivity score at the end. The AI that does the scoring runs on your own computer, so nothing about your work leaves the machine.</p>
+          <p class="lede">Pick a length, pick your breaks, start working. Chronello watches which window has focus, decides on-task vs off-task in real time, and gives you a productivity score at the end. It's free. The AI that does the scoring can run on your own computer, so nothing about your work has to leave the machine.</p>
           <div class="cta-row">
-            <a href="#beta" class="btn-primary cta-signup-trigger">Join the Windows beta</a>
+            <a href="#download" class="btn-primary">Download for Windows, free</a>
             <a href="#showcase" class="btn-ghost">See what it looks like</a>
           </div>
           <p class="offline">Sessions, breaks, history, and scoring all keep working when you're offline.</p>
@@ -367,12 +344,12 @@
       </div>
     </section>
 
-    <!-- BETA SIGNUP -->
-    <section id="beta">
+    <!-- DOWNLOAD -->
+    <section id="download">
       <div class="sec-head">
-        <span class="eyebrow">Beta access</span>
-        <h2>Make an account, get 30 days of the full app.</h2>
-        <p>The beta runs on Windows 10 and 11 only. Your account is the same one you sign in with inside Chronello, so your sessions and records are there the moment you open it.</p>
+        <span class="eyebrow">Free download</span>
+        <h2>Chronello is free. Enter your email to download it.</h2>
+        <p>For Windows 10 and 11. There are no accounts and no subscription. We ask for your email to keep track of who downloads Chronello, and we don't sell it.</p>
       </div>
 
       <div class="beta-grid">
@@ -381,410 +358,107 @@
             <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 5.5l7.5-1v7H3v-6zM11.5 4.3L21 3v8.5h-9.5v-7.2zM3 12.5h7.5v7L3 18.5v-6zM11.5 12.5H21V21l-9.5-1.3v-7.2z"/></svg>
             Windows 10 / 11
           </div>
-          <p class="beta-note">Sign up, or sign in to check your active trial status. There's nothing to configure: you log in with the same email and password inside the desktop app.</p>
+          <p class="beta-note">The first time you open Chronello you pick the model that tells work from distractions. You can change it any time.</p>
           <ul class="beta-list">
-            <li><span class="n">01</span><span>30 days of everything: unlimited sessions, scoring, insights, milestones.</span></li>
-            <li><span class="n">02</span><span>The AI that decides on-task vs off-task still runs on your machine.</span></li>
-            <li><span class="n">03</span><span>Tell us what breaks. Beta testers keep a discounted price when it ships.</span></li>
+            <li><span class="n">01</span><span><strong>Laya</strong>, recommended. A one-time download of about 850 MB, then everything runs on your PC, offline, with nothing sent anywhere.</span></li>
+            <li><span class="n">02</span><span><strong>Another open model</strong> from Hugging Face, also run on your PC.</span></li>
+            <li><span class="n">03</span><span><strong>Your own API key</strong> for Jev or another provider. Those providers bill per request, so your account there needs credits for it to work.</span></li>
           </ul>
         </div>
 
         <div class="glass-strong signup-card">
-          <!-- TABS -->
-          <div class="tab-header" id="auth-tabs">
-            <button type="button" class="tab-btn active" id="tab-signup-btn">Create Account</button>
-            <button type="button" class="tab-btn" id="tab-signin-btn">Sign In & Check Status</button>
-          </div>
-
-          <!-- SIGNUP FORM (Shown first by default) -->
-          <form id="form-signup" novalidate>
-            <div class="name-row">
-              <div class="field" data-field="firstName">
-                <label for="firstName">First name</label>
-                <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Ada" />
-                <div class="err"></div>
-              </div>
-              <div class="field" data-field="lastName">
-                <label for="lastName">Last name</label>
-                <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Lovelace" />
-                <div class="err"></div>
-              </div>
-            </div>
+          <form id="form-state" novalidate>
             <div class="field" data-field="email">
               <label for="email">Email</label>
               <input id="email" name="email" type="email" autocomplete="email" placeholder="you@work.com" />
               <div class="err"></div>
             </div>
-            <div class="field" data-field="password">
-              <label for="password">Password</label>
-              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
-              <div class="err"></div>
-            </div>
-            <div class="field" data-field="confirmPassword">
-              <label for="confirmPassword">Confirm Password</label>
-              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-type your password" />
-              <div class="err"></div>
-            </div>
-            <button type="submit" id="btn-submit-signup" class="btn-primary" style="width:100%;justify-content:center;padding:15px 22px;margin-top:8px;">
+            <button type="submit" id="btn-submit" class="btn-primary" style="width:100%;justify-content:center;padding:15px 22px;margin-top:8px;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
-              Get 30 days free access
+              Download Chronello
             </button>
-            <div id="signup-global-error" class="global-error"></div>
-            <p class="text-dim font-mono" style="font-size:11px;text-align:center;margin-top:14px;">no card, no charge when the beta ends</p>
+            <div id="global-error"></div>
+            <p class="text-dim font-mono" style="font-size:11px;text-align:center;margin-top:14px;">free, no card, no account</p>
           </form>
 
-          <!-- SIGNIN FORM -->
-          <form id="form-signin" style="display:none;" novalidate>
-            <div class="field" data-field="signinEmail">
-              <label for="signinEmail">Email</label>
-              <input id="signinEmail" name="signinEmail" type="email" autocomplete="email" placeholder="you@work.com" />
-              <div class="err"></div>
-            </div>
-            <div class="field" data-field="signinPassword">
-              <label for="signinPassword">Password</label>
-              <input id="signinPassword" name="signinPassword" type="password" autocomplete="current-password" placeholder="Your account password" />
-              <div class="err"></div>
-            </div>
-            <button type="submit" id="btn-submit-signin" class="btn-primary" style="width:100%;justify-content:center;padding:15px 22px;margin-top:8px;">
-              Sign In & Check Beta Access
-            </button>
-            <div id="signin-global-error" class="global-error"></div>
-          </form>
-
-          <!-- SUCCESS / BETA STATUS STATE WITH DOWNLOAD BUTTON -->
           <div class="success-state" id="success-state">
             <div class="success-mark">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="22" height="22"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <h3 id="status-heading">You're in.</h3>
-            <p>Signed in as <strong id="success-email"></strong></p>
-
-            <div class="beta-status-box">
-              <span class="eyebrow">Active License Remaining</span>
-              <div class="beta-days-big" id="status-days-left">30 Days</div>
-              <span class="font-mono text-dim" style="font-size:12px;" id="status-expiry-date">Expires in 30 days</span>
-            </div>
-
-            <!-- DIRECT DOWNLOAD LINK FOR WINDOWS -->
-            <a id="download-exe-btn" 
-               href="https://github.com/chronello-app/chronello-beta/releases/download/release/Chronello-Setup-1.0.0.exe" 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-primary" 
-               style="width:100%;justify-content:center;padding:16px 22px;margin-top:20px;font-size:15px;text-decoration:none;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              Download Chronello for Windows
-            </a>
-
+            <h3>Thanks, here it is.</h3>
+            <p><a class="btn-primary" id="download-link" href="https://github.com/chronello-app/chronello/releases/latest" style="display:inline-flex;margin:6px 0 4px;">Download for Windows</a></p>
             <ul class="beta-list next">
-              <li><span class="n">01</span><span>Run <code>Chronello-Setup-1.0.0.exe</code> to install the desktop app.</span></li>
-              <li><span class="n">02</span><span>Sign in with this email and password inside the app.</span></li>
+              <li><span class="n">01</span><span>Run the installer.</span></li>
+              <li><span class="n">02</span><span>Pick your focus model: Laya, another open model, or an API key.</span></li>
               <li><span class="n">03</span><span>Start a session. The first score takes about a minute of work.</span></li>
             </ul>
-
-            <button type="button" id="btn-signout" class="btn-ghost" style="width:100%;justify-content:center;margin-top:20px;font-size:13px;padding:10px;">
-              Sign out / Change account
-            </button>
           </div>
         </div>
       </div>
     </section>
+
+    <script>
+    // Records the email in Firestore (create-only rule in firestore.rules), then shows the link.
+    (function () {
+      var DOCS = "https://firestore.googleapis.com/v1/projects/chronello-8d10a/databases/(default)/documents/artifacts/chronello-app/downloads";
+      var form = document.getElementById("form-state");
+      var input = document.getElementById("email");
+      var btn = document.getElementById("btn-submit");
+      var field = form.querySelector('[data-field="email"]');
+      var globalError = document.getElementById("global-error");
+      var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+      function fail(msg) { field.classList.add("invalid"); field.querySelector(".err").textContent = msg; }
+
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var email = input.value.trim();
+        field.classList.remove("invalid");
+        field.querySelector(".err").textContent = "";
+        globalError.textContent = "";
+        globalError.classList.remove("on");
+        if (!EMAIL.test(email) || email.length > 254) { fail("Enter a valid email address."); return; }
+        btn.disabled = true;
+        fetch(DOCS, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: { email: { stringValue: email }, ts: { integerValue: String(Date.now()) } } })
+        }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          form.style.display = "none";
+          document.getElementById("success-state").classList.add("on");
+        }).catch(function () {
+          globalError.textContent = "Couldn't record that. Check your connection and try again.";
+          globalError.classList.add("on");
+          btn.disabled = false;
+        });
+      });
+    })();
+    </script>
+
 
     <!-- FOOTER CTA -->
     <section style="padding:80px 0 40px;">
       <div class="glass-strong cta-card">
         <h2>Start a session, get a score, see where the time went.</h2>
         <div>
-          <a href="#beta" class="btn-primary cta-signup-trigger" style="padding:16px 28px;font-size:15px;">Get 30 days free</a>
-          <p class="text-mute" style="font-size:13px;line-height:1.5;margin-top:14px;">Runs on your computer. The AI scoring stays there too.</p>
+          <a href="#download" class="btn-primary" style="padding:16px 28px;font-size:15px;">Download free</a>
+          <p class="text-mute" style="font-size:13px;line-height:1.5;margin-top:14px;">Runs on your computer. The AI scoring can stay there too.</p>
         </div>
       </div>
     </section>
 
     <footer class="foot">
-      <a href="/" class="brand-link">
-        <span class="brand-mark">
-          <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-        </span>
-        <span class="brand-name">Chronello</span>
-      </a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent-2));"></div>
+        <span class="font-display" style="font-size:17px;">Chronello</span>
+      </div>
       <div class="links">
         <a href="#features">Features</a>
-        <a href="#beta">Beta</a>
-        <a href="#">Privacy</a>
-        <a id="footer-changelog-link" href="/changelog">Changelog</a>
-        <a id="footer-download-link" href="https://github.com/chronello-app/chronello-beta/releases/download/release/Chronello-Setup-1.0.0.exe" rel="noopener noreferrer" style="display:none">Download</a>
+        <a href="#download">Download</a>
+        <a href="/changelog">Changelog</a>
       </div>
-      <div class="made">Chronello · 2026</div>
+      <div class="made">Made in Lisbon · 2026</div>
     </footer>
   </main>
 </div>
-
-<!-- FIREBASE SDK & AUTH SCRIPT -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import { 
-    getAuth, 
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged,
-    signInWithCustomToken
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import { 
-    getFirestore, 
-    doc, 
-    setDoc,
-    getDoc 
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-  // Embedded Firebase configuration for chronello-8d10a
-  const firebaseConfig = typeof __firebase_config !== 'undefined'
-    ? JSON.parse(__firebase_config)
-    : {
-        apiKey: "AIzaSyCMjlh1C1OisPwcBVNmsh7bGuRhh9SIOCs",
-        authDomain: "chronello-8d10a.firebaseapp.com",
-        projectId: "chronello-8d10a",
-        storageBucket: "chronello-8d10a.firebasestorage.app",
-        messagingSenderId: "324526092685",
-        appId: "1:324526092685:web:9309296f1fbdbf37b88dc4"
-      };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-  if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-    signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
-  }
-
-  // UI Elements
-  const tabSignupBtn = document.getElementById('tab-signup-btn');
-  const tabSigninBtn = document.getElementById('tab-signin-btn');
-  const formSignup = document.getElementById('form-signup');
-  const formSignin = document.getElementById('form-signin');
-  const successState = document.getElementById('success-state');
-  const authTabs = document.getElementById('auth-tabs');
-  const btnSignout = document.getElementById('btn-signout');
-
-  // Tab Switcher
-  function setTab(mode) {
-    clearErrors();
-    if (mode === 'signup') {
-      tabSignupBtn.classList.add('active');
-      tabSigninBtn.classList.remove('active');
-      formSignup.style.display = 'block';
-      formSignin.style.display = 'none';
-    } else {
-      tabSigninBtn.classList.add('active');
-      tabSignupBtn.classList.remove('active');
-      formSignin.style.display = 'block';
-      formSignup.style.display = 'none';
-    }
-  }
-
-  // Ensure website starts immediately initialized on the Create Account tab
-  setTab('signup');
-
-  // Attach tab switch event listeners
-  tabSignupBtn.addEventListener('click', () => setTab('signup'));
-  tabSigninBtn.addEventListener('click', () => setTab('signin'));
-
-  // Ensure all CTA signup buttons across page trigger Create Account tab
-  document.querySelectorAll('.cta-signup-trigger').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!auth.currentUser || auth.currentUser.isAnonymous) {
-        setTab('signup');
-      }
-    });
-  });
-
-  function clearErrors() {
-    document.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
-    ['signup-global-error', 'signin-global-error'].forEach(id => {
-      const gErr = document.getElementById(id);
-      if (gErr) {
-        gErr.textContent = '';
-        gErr.classList.remove('on');
-      }
-    });
-  }
-
-  function fieldErr(fieldName, msg) {
-    const el = document.querySelector(`.field[data-field="${fieldName}"]`);
-    if (el) {
-      el.classList.add('invalid');
-      const errBox = el.querySelector('.err');
-      if (errBox) errBox.textContent = msg;
-    }
-  }
-
-  function globalErr(targetId, msg) {
-    const gErr = document.getElementById(targetId);
-    if (gErr) {
-      gErr.textContent = msg;
-      gErr.classList.add('on');
-    }
-  }
-
-  // Display Beta License Info & Toggle Footer Download Link
-  async function renderUserStatus(user) {
-    authTabs.style.display = 'none';
-    formSignup.style.display = 'none';
-    formSignin.style.display = 'none';
-    successState.classList.add('on');
-
-    // Show a direct Download link in the footer once signed in
-    const footerDownloadLink = document.getElementById('footer-download-link');
-    if (footerDownloadLink) footerDownloadLink.style.display = '';
-
-    document.getElementById('success-email').textContent = user.email;
-
-    try {
-      const userDocRef = doc(db, "artifacts", appId, "users", user.uid, "account", "info");
-      const snap = await getDoc(userDocRef);
-
-      if (snap.exists()) {
-        const data = snap.data();
-        const expiresAt = data.expiresAt || (Date.now() + 30 * 24 * 60 * 60 * 1000);
-        const diffMs = expiresAt - Date.now();
-        const diffDays = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
-
-        document.getElementById('status-heading').textContent = data.firstName ? `Welcome, ${data.firstName}!` : `Beta License Active`;
-        document.getElementById('status-days-left').textContent = `${diffDays} Day${diffDays === 1 ? '' : 's'}`;
-        
-        const expDate = new Date(expiresAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-        document.getElementById('status-expiry-date').textContent = diffDays > 0 ? `Valid until ${expDate}` : `Beta access expired on ${expDate}`;
-      } else {
-        document.getElementById('status-days-left').textContent = '30 Days';
-        document.getElementById('status-expiry-date').textContent = 'Valid 30 days from registration';
-      }
-    } catch (e) {
-      console.error("Error loading account details:", e);
-      document.getElementById('status-days-left').textContent = 'Active';
-    }
-  }
-
-  // Reset Footer Link when Signed Out
-  function resetLoggedOutUI() {
-    authTabs.style.display = 'flex';
-    successState.classList.remove('on');
-    setTab('signup');
-
-    const footerDownloadLink = document.getElementById('footer-download-link');
-    if (footerDownloadLink) footerDownloadLink.style.display = 'none';
-  }
-
-  // Auth State Observer
-  onAuthStateChanged(auth, (user) => {
-    if (user && !user.isAnonymous) {
-      renderUserStatus(user);
-    } else {
-      resetLoggedOutUI();
-    }
-  });
-
-  // Sign Up Handler
-  formSignup.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearErrors();
-
-    const firstName = document.getElementById('firstName').value.trim();
-    const lastName = document.getElementById('lastName').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    const confirmPassword = document.getElementById('confirmPassword').value;
-
-    let hasError = false;
-
-    if (!firstName) { fieldErr('firstName', 'Please enter your first name.'); hasError = true; }
-    if (!lastName) { fieldErr('lastName', 'Please enter your last name.'); hasError = true; }
-    if (!email || !/\S+@\S+\.\S+/.test(email)) { fieldErr('email', 'Please enter a valid email address.'); hasError = true; }
-    if (!password || password.length < 8) { fieldErr('password', 'Password must be at least 8 characters.'); hasError = true; }
-    if (password !== confirmPassword) { fieldErr('confirmPassword', 'Passwords do not match.'); hasError = true; }
-
-    if (hasError) return;
-
-    const btn = document.getElementById('btn-submit-signup');
-    btn.disabled = true;
-    btn.innerHTML = `<svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2 a10 10 0 0 1 10 10" /></svg> Creating account...`;
-
-    try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      const uid = userCredential.user.uid;
-      const now = Date.now();
-      const expiresAt = now + (30 * 24 * 60 * 60 * 1000);
-
-      await setDoc(doc(db, "artifacts", appId, "users", uid, "account", "info"), {
-        plan: "beta",
-        expiresAt: expiresAt,
-        firstName: firstName,
-        lastName: lastName,
-        email: email,
-        signupDate: now,
-        updatedAt: now
-      });
-
-      await setDoc(doc(db, "artifacts", appId, "public", "data", "waitlist", uid), {
-        uid: uid,
-        firstName: firstName,
-        lastName: lastName,
-        email: email,
-        signupDate: now
-      });
-
-    } catch (err) {
-      btn.disabled = false;
-      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg> Get 30 days free access`;
-
-      if (err.code === 'auth/email-already-in-use') {
-        fieldErr('email', 'An account already exists with this email address.');
-      } else if (err.code === 'auth/invalid-email') {
-        fieldErr('email', 'Invalid email address format.');
-      } else if (err.code === 'auth/weak-password') {
-        fieldErr('password', 'Password is too weak. Please use at least 8 characters.');
-      } else {
-        globalErr('signup-global-error', err.message || 'Unable to register account. Please try again.');
-      }
-    }
-  });
-
-  // Sign In Handler
-  formSignin.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearErrors();
-
-    const email = document.getElementById('signinEmail').value.trim();
-    const password = document.getElementById('signinPassword').value;
-
-    let hasError = false;
-    if (!email) { fieldErr('signinEmail', 'Please enter your email.'); hasError = true; }
-    if (!password) { fieldErr('signinPassword', 'Please enter your password.'); hasError = true; }
-
-    if (hasError) return;
-
-    const btn = document.getElementById('btn-submit-signin');
-    btn.disabled = true;
-    btn.textContent = 'Signing in...';
-
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-    } catch (err) {
-      btn.disabled = false;
-      btn.textContent = 'Sign In & Check Beta Access';
-      globalErr('signin-global-error', 'Invalid email or password combination.');
-    }
-  });
-
-  // Sign Out Handler
-  btnSignout.addEventListener('click', () => {
-    signOut(auth);
-  });
-</script>
-</body>
-</html>
